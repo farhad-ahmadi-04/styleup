@@ -18,7 +18,7 @@ const panels: HeroPanel[] = [
   {
     title: "زمستانه",
     subtitle: "استایل تمیز و جذاب",
-    href: "/products",
+    href: "/shop",
     image: "/winter style.jpg",
     clip: "md:[clip-path:shape(from_0_10px,arc_to_10px_0_of_10px_cw,hline_to_calc(100%_-_10px),arc_to_100%_10px_of_10px_cw,vline_to_calc(45%_-_10px),arc_to_calc(100%_-_10px)_45%_of_10px_cw,hline_to_calc(72%_+_10px),arc_to_72%_calc(45%_+_10px)_of_10px_ccw,vline_to_calc(100%_-_10px),arc_to_calc(72%_-_10px)_100%_of_10px_cw,hline_to_10px,arc_to_0_calc(100%_-_10px)_of_10px_cw,close)]",
     align: "items-start text-left",
@@ -26,7 +26,7 @@ const panels: HeroPanel[] = [
   {
     title: "پاییزه",
     subtitle: "طراحی‌های راحت و روزمره",
-    href: "/products",
+    href: "/shop",
     image: "/fall style.jpg",
     clip: "md:[clip-path:shape(from_0_10px,arc_to_10px_0_of_10px_cw,hline_to_calc(100%_-_10px),arc_to_100%_10px_of_10px_cw,vline_to_calc(100%_-_10px),arc_to_calc(100%_-_10px)_100%_of_10px_cw,hline_to_calc(28%_+_10px),arc_to_28%_calc(100%_-_10px)_of_10px_cw,vline_to_calc(45%_+_10px),arc_to_calc(28%_-_10px)_45%_of_10px_ccw,hline_to_10px,arc_to_0_calc(45%_-_10px)_of_10px_cw,close)]",
     align: "items-end text-right",
@@ -34,7 +34,7 @@ const panels: HeroPanel[] = [
   {
     title: "تخفیف‌ها",
     subtitle: "تا ۵۰٪ تخفیف روی کالاهای منتخب",
-    href: "/products",
+    href: "/shop",
     image: "/Onitsuka Tiger™ Unisex Mexico 66 Sneakers.jpg",
     clip: "md:[clip-path:shape(from_0_10px,arc_to_10px_0_of_10px_cw,hline_to_calc(72%_-_10px),arc_to_72%_10px_of_10px_cw,vline_to_calc(45%_-_10px),arc_to_calc(72%_+_10px)_45%_of_10px_ccw,hline_to_calc(100%_-_10px),arc_to_100%_calc(45%_+_10px)_of_10px_cw,vline_to_calc(100%_-_10px),arc_to_calc(100%_-_10px)_100%_of_10px_cw,hline_to_10px,arc_to_0_calc(100%_-_10px)_of_10px_cw,close)]",
     align: "items-start text-left",
@@ -42,7 +42,7 @@ const panels: HeroPanel[] = [
   {
     title: "تازه‌ها",
     subtitle: "هر هفته محصولات جدید",
-    href: "/products",
+    href: "/shop",
     image: "/woman outfit.jpg",
     clip: "md:[clip-path:shape(from_28%_10px,arc_to_calc(28%_+_10px)_0_of_10px_cw,hline_to_calc(100%_-_10px),arc_to_100%_10px_of_10px_cw,vline_to_calc(100%_-_10px),arc_to_calc(100%_-_10px)_100%_of_10px_cw,hline_to_10px,arc_to_0_calc(100%_-_10px)_of_10px_cw,vline_to_calc(45%_+_10px),arc_to_10px_45%_of_10px_cw,hline_to_calc(28%_-_10px),arc_to_28%_calc(45%_-_10px)_of_10px_ccw,close)]",
     align: "items-end text-right",
@@ -98,7 +98,6 @@ export default function HeroSection() {
             ))}
           </div>
 
-          {/* متن و دکمه‌های وسط (از جهت RTL صفحه پیروی می‌کنه) */}
           <div className="pointer-events-none mt-6 md:absolute md:inset-0 md:mt-0 md:flex md:items-center md:justify-center">
             <div className="pointer-events-auto flex flex-col items-center gap-3 text-center md:max-w-[190px] lg:max-w-[260px]">
               <span className="text-xs font-medium text-muted-foreground">
@@ -110,14 +109,13 @@ export default function HeroSection() {
               <p className="text-sm leading-6 text-muted-foreground">
                 جدیدترین کلکسیون‌های پوشاک برای هر روز شما
               </p>
-              <div className="flex flex-col gap-2 lg:flex-row">
-                <Button asChild size="sm">
-                  <Link href="/products">خرید کن</Link>
-                </Button>
-                <Button asChild size="sm" variant="outline">
-                  <Link href="/products">کلکسیون‌ها</Link>
-                </Button>
-              </div>
+              <Button
+                asChild
+                size="sm"
+                className="px-7 bg-amber-500 hover:bg-amber-600"
+              >
+                <Link href="/shop">بریم خرید</Link>
+              </Button>
             </div>
           </div>
         </div>
