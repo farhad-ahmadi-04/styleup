@@ -82,77 +82,78 @@ function NewestProductsSlider() {
       </section>
     );
 
-  return (
-    <section className="my-10 lg:my-20 overflow-x-hidden">
-      <Container>
-        <div className="space-y-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Sparkles className="text-amber-500" />
-              <h3 className="font-kaghaz text-2xl lg:text-4xl">
-                {" "}
-                محصولات <span className="text-purple-500">تازه </span>
-              </h3>
+  if (products.length !== 0)
+    return (
+      <section className="my-10 lg:my-20 overflow-x-hidden">
+        <Container>
+          <div className="space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Sparkles className="text-amber-500" />
+                <h3 className="font-kaghaz text-2xl lg:text-4xl">
+                  {" "}
+                  محصولات <span className="text-purple-500">تازه </span>
+                </h3>
+              </div>
+              <Link href="/shop">
+                <Button className="cursor-pointer">مشاهده همه</Button>
+              </Link>
             </div>
-            <Link href="/shop">
-              <Button className="cursor-pointer">مشاهده همه</Button>
-            </Link>
-          </div>
-          <div className="relative flex items-center justify-between gap-2 group">
-            <Swiper
-              slidesPerView={5.5}
-              spaceBetween={30}
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-              }}
-              className="mySwiper"
-              breakpoints={{
-                "0": {
-                  slidesPerView: 2,
-                  spaceBetween: 8,
-                  navigation: false,
-                },
-                "768": {
-                  slidesPerView: 4,
-                  spaceBetween: 10,
-                },
-                "1280": {
-                  slidesPerView: 6,
-                  spaceBetween: 10,
-                },
-              }}
-            >
-              {products.map((product) => (
-                <SwiperSlide key={product.id}>
-                  <ProductCard product={product} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-            <div className="flex shrink-0 flex-col gap-2">
-              <button
-                type="button"
-                aria-label="محصول قبلی"
-                onClick={() => swiperRef.current?.slidePrev()}
-                className="z-10 cursor-pointer absolute right-1 hidden lg:block text-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-10 group-hover:translate-x-0"
+            <div className="relative flex items-center justify-between gap-2 group">
+              <Swiper
+                slidesPerView={5.5}
+                spaceBetween={30}
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                }}
+                className="mySwiper"
+                breakpoints={{
+                  "0": {
+                    slidesPerView: 2,
+                    spaceBetween: 8,
+                    navigation: false,
+                  },
+                  "768": {
+                    slidesPerView: 4,
+                    spaceBetween: 10,
+                  },
+                  "1280": {
+                    slidesPerView: 6,
+                    spaceBetween: 10,
+                  },
+                }}
               >
-                <ArrowRightCircle className="w-8 h-8" />
-              </button>
-              <button
-                type="button"
-                aria-label="محصول بعدی"
-                onClick={() => swiperRef.current?.slideNext()}
-                className=" z-10 absolute left-1 cursor-pointer hidden lg:block text-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-10 group-hover:translate-x-0"
-              >
-                <ArrowLeftCircle className="w-8 h-8" />
-              </button>
+                {products.map((product) => (
+                  <SwiperSlide key={product.id}>
+                    <ProductCard product={product} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+              <div className="flex shrink-0 flex-col gap-2">
+                <button
+                  type="button"
+                  aria-label="محصول قبلی"
+                  onClick={() => swiperRef.current?.slidePrev()}
+                  className="z-10 cursor-pointer absolute right-1 hidden lg:block text-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-10 group-hover:translate-x-0"
+                >
+                  <ArrowRightCircle className="w-8 h-8" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="محصول بعدی"
+                  onClick={() => swiperRef.current?.slideNext()}
+                  className=" z-10 absolute left-1 cursor-pointer hidden lg:block text-amber-500 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-10 group-hover:translate-x-0"
+                >
+                  <ArrowLeftCircle className="w-8 h-8" />
+                </button>
+              </div>
+              <div className="from-background z-10 pointer-events-none absolute inset-y-0 left-0 w-2/12 bg-gradient-to-r" />
+              <div className="from-background to-background/5 z-10 pointer-events-none absolute inset-y-0 right-full w-2/12 bg-gradient-to-l" />{" "}
             </div>
-            <div className="from-background z-10 pointer-events-none absolute inset-y-0 left-0 w-2/12 bg-gradient-to-r" />
-            <div className="from-background to-background/5 z-10 pointer-events-none absolute inset-y-0 right-full w-2/12 bg-gradient-to-l" />{" "}
           </div>
-        </div>
-      </Container>
-    </section>
-  );
+        </Container>
+      </section>
+    );
 }
 
 export default NewestProductsSlider;
