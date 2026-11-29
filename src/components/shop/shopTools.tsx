@@ -2,17 +2,11 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Sortby from "./sortby";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "../ui/breadcrumb";
 import { Button } from "../ui/button";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import FilterProducts from "@/components/shop/filter";
 import { Separator } from "../ui/separator";
+import BreadcrumbRoad from "../layout/breadcrumbRoad";
 
 const perPageQuantity = [9, 12, 18, 24];
 
@@ -41,17 +35,7 @@ function ShopTools() {
     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
       <div className="flex items-center justify-between py-2 lg:py-0">
         {/* breadcrumb for show side of pages */}
-        <Breadcrumb className="">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">خانه</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem className="text-gray-900">
-              <BreadcrumbLink href="/shop">فروشگاه</BreadcrumbLink>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <BreadcrumbRoad />
 
         <p className="text-sm text-gray-500 lg:hidden">در حال نمایش 10 محصول</p>
       </div>
