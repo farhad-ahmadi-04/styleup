@@ -20,8 +20,19 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { getProductsVariant } from "@/actions/productVariants";
+import { Database } from "@/types/database.types";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import { SelectLabel } from "@radix-ui/react-select";
+import Link from "next/link";
 
-type Category = { id: number; name: string };
+type Category = Database["public"]["Tables"]["categories"]["Row"];
 
 const STATUS_OPTIONS = [
   { value: "active", label: "فعال" },
@@ -46,6 +57,17 @@ function FilterProducts() {
 
   const [minPrice, setMinPrice] = useState(searchParams.get("min_price") || "");
   const [maxPrice, setMaxPrice] = useState(searchParams.get("max_price") || "");
+  const [selectValue, setSelectValue] = useState("دسته بندی");
+
+  // default value of select element
+  useEffect(() => {
+    setSelectValue(
+      pathname
+        .split("/")
+        .filter((v) => v !== "" && v !== "shop" && v !== "category")
+        .toString(),
+    );
+  }, [pathname]);
 
   //  get categories & get colors
   useEffect(() => {
@@ -175,23 +197,23 @@ function FilterProducts() {
           <CardTitle className="text-base">دسته‌بندی</CardTitle>
         </CardHeader>
         <CardContent className="max-h-52 space-y-3 overflow-y-auto">
-          {categories.map((category) => (
-            <div key={category.id} className="flex items-center gap-2">
-              <Checkbox
-                id={`category-${category.id}`}
-                checked={isChecked("category", String(category.id))}
-                onCheckedChange={(checked) =>
-                  toggleParam("category", String(category.id), checked === true)
-                }
+          <Select dir="rtl">
+            <SelectTrigger className="w-full">
+              <SelectValue
+                placeholder={selectValue === "" ? "دسته بندی" : selectValue}
               />
-              <Label
-                htmlFor={`category-${category.id}`}
-                className="cursor-pointer font-normal"
-              >
-                {category.name}
-              </Label>
-            </div>
-          ))}
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel className="text-gray-800">دسته بندی</SelectLabel>
+                {categories.map((item) => (
+                  <Link key={item.id} href={`/shop/category/${item.slug}`}>
+                    <SelectItem value={item.slug}>{item.name}</SelectItem>
+                  </Link>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </CardContent>
       </Card>
 
