@@ -9,8 +9,6 @@ import Link from "next/link";
 import { getDiscountProducts, ProductWithRelations } from "@/actions/products";
 import ProductCard from "../../shop/productCard";
 import { useEffect, useRef, useState } from "react";
-import { Spinner } from "@/components/ui/spinner";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeftCircle, ArrowRightCircle, Sparkles } from "lucide-react";
 import { Swiper as SwiperType } from "swiper/types";
 import ProductsSliderSkeleton from "./productsSliderSkeleton";
