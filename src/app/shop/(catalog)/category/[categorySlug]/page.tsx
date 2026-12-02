@@ -5,9 +5,9 @@ async function CategoryPage({
 }: {
   params: Promise<{ categorySlug: string }>;
 }) {
-  const categoryId = (await params).categorySlug.split("_")[1];
+  const categorySlug = (await params).categorySlug;
 
-  return <ProductList category={categoryId} />;
+  return <ProductList categorySlug={categorySlug} />;
 }
 
 export default CategoryPage;

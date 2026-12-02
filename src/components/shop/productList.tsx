@@ -1,16 +1,12 @@
 "use client";
 
 import ProductCard from "@/components/shop/productCard";
-import {
-  getProducts,
-  getProductsByCategory,
-  ProductWithRelations,
-} from "@/actions/products";
+import { getProducts, ProductWithRelations } from "@/actions/products";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductsListSkeleton from "./productsListSkeleton";
 
-function ProductList({ category }: { category?: string }) {
+function ProductList({ categorySlug }: { categorySlug?: string }) {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [products, setProducts] = useState<ProductWithRelations[]>([]);
@@ -63,22 +59,13 @@ function ProductList({ category }: { category?: string }) {
               : undefined,
         };
 
-        if (category) {
-          const data = await getProductsByCategory({
-            range: perPage - 1,
-            order: sorting,
-            category: category,
-            filters: normalizedFilters,
-          });
-          setProducts(data);
-        } else {
-          const data = await getProducts({
-            range: perPage - 1,
-            order: sorting,
-            filters: normalizedFilters,
-          });
-          setProducts(data);
-        }
+        const data = await getProducts({
+          range: perPage - 1,
+          order: sorting,
+          filters: normalizedFilters,
+          categorySlug,
+        });
+        setProducts(data);
       } catch (error) {
         setError((error as Error).message);
       } finally {
@@ -94,6 +81,12 @@ function ProductList({ category }: { category?: string }) {
     return (
       <p className="w-full text-center text-gray-50 py-4 bg-red-500 rounded-2xl">
         {error}
+      </p>
+    );
+  if (products.length === 0)
+    return (
+      <p className="w-full text-center text-gray-50 py-4 bg-amber-500 rounded-2xl">
+        محصولی یافت نشد
       </p>
     );
 
