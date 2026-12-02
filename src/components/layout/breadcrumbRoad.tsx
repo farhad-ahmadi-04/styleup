@@ -1,5 +1,3 @@
-"use client"; // usePathname is a client-side hook
-
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -17,17 +15,17 @@ import {
  */
 const PATHNAME = [
   { En: "shop", Fa: "فروشگاه", url: "/shop" },
-  { En: "style-sets_8", Fa: "ست استایل", url: "/shop/category/style-sets_8" },
-  { En: "accessories_3", Fa: "اکسسوری", url: "/shop/category/accessories_3" },
+  { En: "style-sets", Fa: "ست استایل", url: "/shop/category/style-sets" },
+  { En: "accessories", Fa: "اکسسوری", url: "/shop/category/accessories" },
   {
-    En: "hoodies-sweatshirts_12",
+    En: "hoodies-sweatshirts",
     Fa: "هودی و سویشرت",
-    url: "/shop/category/hoodies-sweatshirts_12",
+    url: "/shop/category/hoodies-sweatshirts",
   },
-  { En: "knitwear_11", Fa: "بافت", url: "/shop/category/knitwear_11" },
-  { En: "shirts_9", Fa: "پیراهن", url: "/shop/category/shirts_9" },
-  { En: "shoes_2", Fa: "کفش", url: "/shop/category/shoes_2" },
-  { En: "t-shirts_10", Fa: "دورس تیشرت", url: "/shop/category/t-shirts_10" },
+  { En: "knitwear", Fa: "بافت", url: "/shop/category/knitwear" },
+  { En: "shirts", Fa: "پیراهن", url: "/shop/category/shirts" },
+  { En: "shoes", Fa: "کفش", url: "/shop/category/shoes" },
+  { En: "t-shirts", Fa: "دورس تیشرت", url: "/shop/category/t-shirts" },
 ];
 
 /**
