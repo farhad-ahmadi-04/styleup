@@ -35,7 +35,7 @@ function ProductCard({ product }: { product: ProductWithRelations }) {
   //     [type]: value,
   //   }));
   // };
-  const imageUrl = product.images?.[0]?.url;
+  const imageUrl = product.product_images?.[0]?.url;
 
   return (
     <Link href={`/shop/products/${product.id}`}>
