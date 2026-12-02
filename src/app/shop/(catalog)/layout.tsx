@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Container from "@/components/layout/container";
 import ShopTools from "@/components/shop/shopTools";
 import FilterProducts from "@/components/shop/filter";
+import ActiveFilters from "@/components/shop/activeFilters";
 
 export const metadata: Metadata = {
   title: "e-commerce | Styleup",
@@ -27,6 +28,9 @@ export default async function RootLayout({
         <Container className="grid lg:grid-cols-4 gap-4">
           {/* filter box */}
           <div className="col-span-1 hidden lg:block">
+            <div className="w-full flex items-center flex-wrap gap-1 lg:gap-2 my-2">
+              <ActiveFilters />
+            </div>
             <FilterProducts />
           </div>
           <div className="space-y-2 col-span-3">

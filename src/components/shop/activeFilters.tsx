@@ -1,0 +1,41 @@
+"use client";
+
+import useQueryParams from "@/hooks/useQueryParams";
+import { Badge } from "../ui/badge";
+
+const queryTranslate = [
+  {
+    query: "color",
+    translate: "رنگ",
+  },
+  {
+    query: "status",
+    translate: "وضعیت",
+  },
+  {
+    query: "min_price",
+    translate: "حداقل قیمت",
+  },
+  {
+    query: "max_price",
+    translate: "حداکثر قیمت",
+  },
+];
+
+function ActiveFilters() {
+  const { allQueryParams } = useQueryParams();
+  console.log(allQueryParams);
+
+  return allQueryParams.map(([key, value]) => {
+    const label =
+      queryTranslate.find((item) => item.query === key)?.translate ?? key;
+
+    return (
+      <Badge key={key} className="bg-amber-50 text-gray-500">
+        {label}: {value}
+      </Badge>
+    );
+  });
+}
+
+export default ActiveFilters;
