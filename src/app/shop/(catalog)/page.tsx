@@ -1,13 +1,7 @@
 import ProductList from "@/components/shop/productList";
 
-async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category: string }>;
-}) {
-  const category = (await searchParams).category;
-
-  return <ProductList category={category} />;
+async function ProductsPage() {
+  return <ProductList />;
 }
 
 export default ProductsPage;
