@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import FilterProducts from "@/components/shop/filter";
 import { Separator } from "../ui/separator";
 import BreadcrumbRoad from "../layout/breadcrumbRoad";
+import ActiveFilters from "./activeFilters";
 
 const perPageQuantity = [9, 12, 18, 24];
 
@@ -81,6 +82,10 @@ function ShopTools() {
             { value: "desc", label: "قیمت: بیشتر به کمتر" },
           ]}
         />
+      </div>
+
+      <div className="w-full flex items-center flex-wrap gap-1 lg:gap-2 my-2 lg:hidden">
+        <ActiveFilters />
       </div>
     </div>
   );
