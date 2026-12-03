@@ -2,12 +2,28 @@ import { supabase } from "@/lib/supabase/supabase";
 import { QueryData } from "@supabase/supabase-js";
 import * as z from "zod";
 
+const productsQuery = supabase
+  .from("products")
+  .select("*, categories (*), product_images (*), product_variants (*)")
+  .eq("id", 1);
+export type ProductWithRelations = QueryData<typeof productsQuery>[number];
+
 const productWithVariantsQuery = supabase
   .from("products")
   .select(`*, product_variants (*), product_images(*)`)
   .eq("id", 1)
   .single();
 export type ProductWithVariants = QueryData<typeof productWithVariantsQuery>;
+
+// get all products
+export type ProductFilters = {
+  category?: string[];
+  color?: string[];
+  status?: string[];
+  discount?: boolean;
+  minPrice?: number;
+  maxPrice?: number;
+};
 
 // export type ProductType = {
 //   id: string | number;
