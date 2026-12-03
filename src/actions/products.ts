@@ -1,75 +1,72 @@
 import { supabase } from "@/lib/supabase/supabase";
-import { QueryData } from "@supabase/supabase-js";
+import { ProductFilters } from "@/types/types";
 
-const productsQuery = supabase
-  .from("products")
-  .select("*, categories (*), product_images (*), product_variants (*)");
-export type ProductWithRelations = QueryData<typeof productsQuery>[number];
-
-// get all products
-export type ProductFilters = {
-  category?: string[];
-  color?: string[];
-  status?: string[];
-  discount?: boolean;
-  minPrice?: number;
-  maxPrice?: number;
-};
-
+/**
+ * Retrieves a paginated, filtered, and sorted list of products.
+ *
+ * @param page - Zero-based page index used to calculate the result range.
+ * @param perPage - Number of products to return per page.
+ * @param order - Optional sorting configuration containing the column name and ascending direction.
+ * @param filters - Optional product filters for status, discount, price range, and color.
+ * @param categorySlug - Optional category slug used to restrict products to a category.
+ * @returns A paginated result containing the matching products and the exact total count.
+ */
 export async function getProducts({
-  range,
+  page = 0,
+  perPage = 12,
   order,
   filters,
   categorySlug,
 }: {
+  page?: number;
+  perPage?: number;
   categorySlug?: string;
-  range?: number;
   order?: { sortby: string; value: boolean };
   filters?: ProductFilters;
 }) {
-  try {
-    let query = supabase
-      .from("products")
-      .select(
-        "*, categories!inner (*), product_images (*), product_variants (*)",
-      )
-      .order(order?.sortby || "created_at", {
-        ascending: order?.value ?? false,
-      });
-    if (categorySlug) {
-      query = query.eq("categories.slug", categorySlug);
-    }
-    if (filters?.status?.length) {
-      const activeValues = filters.status.map((value) => value === "active");
-      if (activeValues.length === 1)
-        query = query.eq("is_active", activeValues[0]);
-    }
-    if (filters?.discount) query = query.eq("discount_active", true);
-    if (filters?.minPrice !== undefined)
-      query = query.gte("final_price", filters.minPrice);
-    if (filters?.maxPrice !== undefined)
-      query = query.lte("final_price", filters.maxPrice);
+  const from = page * perPage;
+  const to = from + perPage - 1;
 
-    if (filters?.color?.length) {
-      const { data: matchingVariants, error: variantError } = await supabase
-        .from("product_variants")
-        .select("product_id")
-        .in("color", filters.color);
-      if (variantError) throw new Error(variantError.message);
-      const productIds = [
-        ...new Set(
-          (matchingVariants || []).map((variant) => variant.product_id),
-        ),
-      ];
-      query = query.in("id", productIds);
-    }
-    const { data, error } = await query.range(0, range || 11);
+  let query = supabase
+    .from("products")
+    .select(
+      "*, categories!inner (*), product_images (*), product_variants (*)",
+      { count: "exact" },
+    )
+    .order(order?.sortby || "created_at", { ascending: order?.value ?? false })
+    .order("id", { ascending: true });
 
-    if (error) throw new Error(error.message);
-    return data;
-  } catch (error) {
-    throw error;
+  if (categorySlug) query = query.eq("categories.slug", categorySlug);
+
+  if (filters?.status?.length) {
+    const activeValues = filters.status.map((v) => v === "active");
+    if (activeValues.length === 1)
+      query = query.eq("is_active", activeValues[0]);
   }
+  if (filters?.discount) query = query.eq("discount_active", true);
+  if (filters?.minPrice !== undefined)
+    query = query.gte("final_price", filters.minPrice);
+  if (filters?.maxPrice !== undefined)
+    query = query.lte("final_price", filters.maxPrice);
+
+  if (filters?.color?.length) {
+    const { data: matchingVariants, error: variantError } = await supabase
+      .from("product_variants")
+      .select("product_id")
+      .in("color", filters.color);
+    if (variantError) throw new Error(variantError.message);
+
+    const productIds = [
+      ...new Set((matchingVariants ?? []).map((v) => v.product_id)),
+    ];
+    if (productIds.length === 0) return { products: [], count: 0 };
+    query = query.in("id", productIds);
+  }
+
+  const { data, error, count } = await query.range(from, to);
+  if (error) throw new Error(error.message);
+
+  return { products: data ?? [], count: count ?? 0 };
 }
 
 // get product by id
