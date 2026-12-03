@@ -20,11 +20,14 @@ const queryTranslate = [
     query: "max_price",
     translate: "حداکثر قیمت",
   },
+  {
+    query: "per_page",
+    translate: "تعداد محصولات در هر صفحه",
+  },
 ];
 
 function ActiveFilters() {
   const { allQueryParams } = useQueryParams();
-  console.log(allQueryParams);
 
   return allQueryParams.map(([key, value]) => {
     const label =
