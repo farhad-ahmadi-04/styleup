@@ -6,7 +6,7 @@ import Image from "next/image";
 export const generateMetadata = async ({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) => {
   // todo: get product from db
   const data = await getProductById(Number((await params).id));
