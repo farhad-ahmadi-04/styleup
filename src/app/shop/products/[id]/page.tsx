@@ -2,6 +2,7 @@ import { getProductById } from "@/actions/products";
 import Container from "@/components/layout/container";
 import ProductInteraction from "@/components/product/productInteraction";
 import Image from "next/image";
+import { Suspense } from "react";
 
 export const generateMetadata = async ({
   params,
@@ -55,11 +56,13 @@ async function ProductPage({
               {data.final_price.toLocaleString("fa-IR")}
             </h2>
             {/* interaction */}
-            <ProductInteraction
-              product={data}
-              selectedColor={selectedColor}
-              selectedSize={selectedSize}
-            />
+            <Suspense fallback={<p>در حال بارگذاری...</p>}>
+              <ProductInteraction
+                product={data}
+                selectedColor={selectedColor}
+                selectedSize={selectedSize}
+              />
+            </Suspense>
             {/* CARD INFO */}
             <div className="flex items-center gap-2 mt-4">
               <Image
