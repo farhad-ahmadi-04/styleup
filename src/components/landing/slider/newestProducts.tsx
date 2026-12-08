@@ -3,16 +3,17 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import Container from "../../layout/container";
-import { Button } from "../../ui/button";
+import Container from "@/components/layout/container";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { getNewestProducts, ProductWithRelations } from "@/actions/products";
-import ProductCard from "../../shop/productCard";
+import { getNewestProducts } from "@/actions/products";
+import ProductCard from "@/components/shop/productCard";
 import { useEffect, useRef, useState } from "react";
 import "swiper/css/navigation";
 import { ArrowLeftCircle, ArrowRightCircle, Sparkles } from "lucide-react";
 import { Swiper as SwiperType } from "swiper/types";
-import ProductsSliderSkeleton from "./productsSliderSkeleton";
+import ProductsSliderSkeleton from "@/components/landing/slider/productsSliderSkeleton";
+import { ProductWithRelations } from "@/types/types";
 
 function NewestProductsSlider() {
   const [isLoading, setIsLoading] = useState(true);
