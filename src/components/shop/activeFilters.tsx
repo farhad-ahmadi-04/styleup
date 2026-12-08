@@ -24,6 +24,10 @@ const queryTranslate = [
     query: "per_page",
     translate: "تعداد محصولات در هر صفحه",
   },
+  {
+    query: "sortby",
+    translate: "مرتب سازی",
+  },
 ];
 
 function ActiveFilters() {
