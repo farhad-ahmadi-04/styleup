@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase/supabase";
 
 export async function getProductsVariant() {
-  let { data: product_variants, error } = await supabase.from(
+  const { data: product_variants, error } = await supabase.from(
     "product_variants",
   ).select(`
     color
