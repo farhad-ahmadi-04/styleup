@@ -24,7 +24,7 @@ function ShopTools() {
   useEffect(() => {
     const urlParams = searchParams.get("per_page");
     setPerPage(urlParams?.toString() || perPage);
-  }, [searchParams]);
+  }, [searchParams, perPage]);
 
   const handleToolsShop = (value: string) => {
     const params = new URLSearchParams(searchParams);
