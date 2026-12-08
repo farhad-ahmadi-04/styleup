@@ -8,9 +8,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import Container from "@/components/layout/container";
 import CategoriesSkeleton from "@/components/landing/categoriesSkeleton";
+import { Category } from "@/types/types";
 
 function Categories() {
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
