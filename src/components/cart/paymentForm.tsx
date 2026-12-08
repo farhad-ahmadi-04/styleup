@@ -13,8 +13,6 @@ function PaymentForm() {
   } = useForm<PaymentFormInputs>({
     resolver: zodResolver(paymentFormSchema),
   });
-  const router = useRouter();
-
   const handlePaymentForm: SubmitHandler<PaymentFormInputs> = (data) => {};
 
   return (
