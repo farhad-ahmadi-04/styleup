@@ -50,6 +50,7 @@ export type Database = {
           recipient_name: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           address_line: string;
           city: string;
@@ -88,6 +89,7 @@ export type Database = {
           quantity: number;
           variant_id: number;
         };
+        ComputedFields: never;
         Insert: {
           cart_id: string;
           created_at?: string;
@@ -125,6 +127,7 @@ export type Database = {
           id: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -154,6 +157,7 @@ export type Database = {
           parent_id: number | null;
           slug: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: never;
@@ -189,6 +193,7 @@ export type Database = {
           unit_price: number;
           variant_id: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           order_id: string;
@@ -229,6 +234,7 @@ export type Database = {
           order_id: string;
           status: Database["public"]["Enums"]["order_status"];
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: never;
@@ -260,6 +266,7 @@ export type Database = {
           total: number;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           address_id?: string | null;
           created_at?: string;
@@ -304,6 +311,7 @@ export type Database = {
           ref_code: string | null;
           status: Database["public"]["Enums"]["payment_status"];
         };
+        ComputedFields: never;
         Insert: {
           amount: number;
           created_at?: string;
@@ -341,6 +349,7 @@ export type Database = {
           product_id: number;
           url: string;
         };
+        ComputedFields: never;
         Insert: {
           color: string;
           id?: never;
@@ -366,13 +375,16 @@ export type Database = {
       product_variants: {
         Row: {
           color: string;
+          color_hex: string;
           id: number;
           product_id: number;
           size: string;
           stock: number;
         };
+        ComputedFields: never;
         Insert: {
           color: string;
+          color_hex: string;
           id?: never;
           product_id: number;
           size: string;
@@ -380,6 +392,7 @@ export type Database = {
         };
         Update: {
           color?: string;
+          color_hex?: string;
           id?: never;
           product_id?: number;
           size?: string;
@@ -413,6 +426,7 @@ export type Database = {
           price: number;
           short_description: string | null;
         };
+        ComputedFields: never;
         Insert: {
           category_id?: number | null;
           created_at?: string;
@@ -466,6 +480,7 @@ export type Database = {
           id: string;
           phone: string | null;
         };
+        ComputedFields: never;
         Insert: {
           avatar_url?: string | null;
           created_at?: string;
@@ -489,7 +504,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      refresh_product_flags: { Args: never; Returns: undefined };
+      refresh_product_flags: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
     };
     Enums: {
       order_status:
