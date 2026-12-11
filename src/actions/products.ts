@@ -85,6 +85,24 @@ export async function getProductById(id: number) {
   return data;
 }
 
+// get related products by category id
+export async function getRelatedProducts(
+  categoryId: number | null,
+  productId: number,
+) {
+  if (categoryId === null) return [];
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("*, categories (*), product_images (*), product_variants (*)")
+    .eq("category_id", categoryId)
+    .neq("id", productId)
+    .limit(4);
+
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+
 // get newest products
 export async function getDiscountProducts() {
   try {
