@@ -31,7 +31,14 @@ function Categories() {
   }, []);
 
   if (loading) return <CategoriesSkeleton />;
-  if (error) return <p>{error}</p>;
+  if (error)
+    return (
+      <Container>
+        <p className="text-sm text-center text-red-500 bg-gray-500/9 py-5 rounded-2xl">
+          مشکلی به وجود آمده لطفا اینترنت خود را چک کنید
+        </p>
+      </Container>
+    );
   if (!categories) return <p>دسته بندی نیست</p>;
 
   return (

@@ -77,7 +77,9 @@ function NewestProductsSlider() {
                 <Button className="cursor-pointer">مشاهده همه</Button>
               </Link>
             </div>
-            <p>{error}</p>
+            <p className="text-sm text-center text-red-500 bg-gray-500/9 py-5 rounded-2xl">
+              مشکلی به وجود آمده لطفا اینترنت خود را چک کنید
+            </p>
           </div>
         </Container>
       </section>
