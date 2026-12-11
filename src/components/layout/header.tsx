@@ -114,14 +114,14 @@ function Header() {
                       </ul>
                     </div>
                   )}
-                  {categoryError && (
+                  {/* {categoryError && (
                     <p
                       role="alert"
                       className="mt-4 px-3 text-sm text-destructive"
                     >
                       {categoryError}
                     </p>
-                  )}
+                  )} */}
                 </nav>
               </SheetContent>
             </Sheet>
@@ -172,16 +172,12 @@ function Header() {
           </div>
         </div>
 
-        <nav
-          aria-label="دسته‌بندی محصولات"
-          className="hidden min-h-11 items-center gap-6 overflow-x-auto border-t border-border whitespace-nowrap lg:flex"
-        >
-          {categoryError ? (
-            <p role="alert" className="py-2 text-sm text-destructive">
-              {categoryError}
-            </p>
-          ) : (
-            categories.map((category) => (
+        {categories.length > 0 && (
+          <nav
+            aria-label="دسته‌بندی محصولات"
+            className="hidden min-h-11 items-center gap-6 overflow-x-auto border-t border-border whitespace-nowrap lg:flex"
+          >
+            {categories.map((category) => (
               <Link
                 key={category.id}
                 href={`/shop/category/${category.slug}`}
@@ -189,9 +185,9 @@ function Header() {
               >
                 {category.name}
               </Link>
-            ))
-          )}
-        </nav>
+            ))}
+          </nav>
+        )}
       </Container>
     </header>
   );
