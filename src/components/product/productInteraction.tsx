@@ -23,6 +23,14 @@ function ProductInteraction({
   const pathname = usePathname();
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCartStore();
+  const uniqueColors = [
+    ...new Map(
+      product.product_variants.map((variant) => [
+        variant.color,
+        { color: variant.color, hex: variant.color_hex },
+      ]),
+    ).values(),
+  ];
 
   const handleTypeChange = ({
     type,
@@ -84,27 +92,25 @@ function ProductInteraction({
       <div className="flex flex-col gap-2">
         <Label className="text-muted-foreground">رنگ</Label>
         <div className="flex items-center gap-2">
-          {[...new Set(product.product_variants.map((p) => p.color))]?.map(
-            (color) => (
-              <Button
-                key={color}
-                type="button"
-                variant="outline"
-                size="icon"
-                aria-label={`انتخاب رنگ ${color}`}
-                aria-pressed={selectedColor === color}
-                onClick={() =>
-                  handleTypeChange({ type: "color", value: color })
-                }
-                className={`size-7 rounded-md p-0.5 cursor-pointer ${selectedColor === color ? "ring-1 ring-primary ring-offset-2" : ""}`}
-              >
-                <span
-                  className="size-full rounded-sm border"
-                  style={{ backgroundColor: color }}
-                />
-              </Button>
-            ),
-          )}
+          {uniqueColors.map((color) => (
+            <Button
+              key={color.color}
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={`انتخاب رنگ ${color}`}
+              aria-pressed={selectedColor === color.color}
+              onClick={() =>
+                handleTypeChange({ type: "color", value: color.color })
+              }
+              className={`size-7 rounded-md p-0.5 cursor-pointer ${selectedColor === color.color ? "ring-1 ring-primary ring-offset-2" : ""}`}
+            >
+              <span
+                className="size-full rounded-sm border"
+                style={{ backgroundColor: color.hex }}
+              />
+            </Button>
+          ))}
         </div>
       </div>
 
