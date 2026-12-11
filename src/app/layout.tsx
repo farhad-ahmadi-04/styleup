@@ -48,7 +48,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
+    <html
+      lang="fa"
+      dir="rtl"
+      style={{ scrollBehavior: "smooth" }}
+      suppressHydrationWarning
+    >
       <body
         className={`${vazir.variable} ${kaghaz.variable} min-h-lvh flex flex-col antialiased bg-gradient-to-b from-primary/10 via-primary/5 to-transparent`}
       >
