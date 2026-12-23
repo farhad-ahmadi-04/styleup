@@ -101,21 +101,21 @@ async function ProductPage({
             {/* CARD INFO */}
             <div className="flex items-center gap-2 mt-4">
               <Image
-                src="/client/klarna.png"
+                src="/klarna.png"
                 alt="klarna"
                 width={50}
                 height={25}
                 className="rounded-md"
               />
               <Image
-                src="/client/cards.png"
+                src="/cards.png"
                 alt="cards"
                 width={50}
                 height={25}
                 className="rounded-md"
               />
               <Image
-                src="/client/stripe.png"
+                src="/stripe.png"
                 alt="stripe"
                 width={50}
                 height={25}
