@@ -473,29 +473,44 @@ export type Database = {
       };
       users: {
         Row: {
-          avatar_url: string | null;
+          address: string | null;
+          city: string | null;
+          county: string | null;
           created_at: string;
           email: string | null;
-          full_name: string | null;
+          first_name: string | null;
           id: string;
-          phone: string | null;
+          last_name: string | null;
+          phone: number | null;
+          postal_code: number | null;
+          province: string | null;
         };
         ComputedFields: never;
         Insert: {
-          avatar_url?: string | null;
+          address?: string | null;
+          city?: string | null;
+          county?: string | null;
           created_at?: string;
           email?: string | null;
-          full_name?: string | null;
+          first_name?: string | null;
           id: string;
-          phone?: string | null;
+          last_name?: string | null;
+          phone?: number | null;
+          postal_code?: number | null;
+          province?: string | null;
         };
         Update: {
-          avatar_url?: string | null;
+          address?: string | null;
+          city?: string | null;
+          county?: string | null;
           created_at?: string;
           email?: string | null;
-          full_name?: string | null;
+          first_name?: string | null;
           id?: string;
-          phone?: string | null;
+          last_name?: string | null;
+          phone?: number | null;
+          postal_code?: number | null;
+          province?: string | null;
         };
         Relationships: [];
       };
