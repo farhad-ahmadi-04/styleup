@@ -35,18 +35,19 @@ function WhyStyleUp() {
       <Container>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <div className="order-2 md:order-1">
-            <div className="relative md:sticky md:top-24 h-72 sm:h-96 md:h-[30rem] overflow-hidden rounded-3xl">
+            <div className="relative md:sticky  overflow-hidden rounded-3xl">
               <Image
-                src="/accessories-style.jpg"
+                src="/Adobe Express - styleup.gif"
                 alt="الهام برای انتخاب استایل شخصی"
-                fill
-                className="  object-cover shadow-lg  md:animate-[float_5s_ease-in-out_infinite]"
+                width={800}
+                height={700}
+                className="w-full h-[500px] lg:h-[600px] object-cover shadow-lg  md:animate-[float_5s_ease-in-out_infinite]"
               />
               <BorderBeam
                 duration={6}
                 delay={3}
                 size={400}
-                borderWidth={2}
+                borderWidth={2.5}
                 reverse
                 className="from-transparent via-amber-500 to-transparent rounded-3xl"
               />
