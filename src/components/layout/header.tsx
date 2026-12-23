@@ -6,6 +6,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -18,6 +19,8 @@ import Logo from "@/components/layout/logo";
 import SearchBar from "@/components/shop/searchbar";
 import ShoppingCart from "@/components/cart/shoppingCart";
 import Container from "@/components/layout/container";
+import { UserMenu } from "@/components/auth/user-menu";
+import { Separator } from "../ui/separator";
 
 type Category = Database["public"]["Tables"]["categories"]["Row"];
 
@@ -60,7 +63,7 @@ function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 shadow-sm backdrop-blur supports-[backdrop-filter]">
       <Container>
         <div className="relative flex gap-4 h-16 items-center justify-between lg:h-[5.5rem]">
-          <div className="absolute start-0 flex items-center lg:hidden">
+          <div className="absolute start-0 flex items-center lg:hidden overflow-auto">
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -78,7 +81,10 @@ function Header() {
                     <Logo className="block" />
                   </SheetTitle>
                 </SheetHeader>
-                <nav aria-label="منوی اصلی موبایل" className="px-4">
+                <nav
+                  aria-label="منوی اصلی موبایل"
+                  className="px-4 h-10/12 overflow-auto"
+                >
                   <ul className="flex flex-col gap-1">
                     {mainLinks.map((item) => (
                       <li key={item.href}>
@@ -94,11 +100,11 @@ function Header() {
                     ))}
                   </ul>
                   {categories.length > 0 && (
-                    <div className="mt-5 border-t border-border pt-4">
+                    <div className="mt-5 border-t border-border pt-4 ">
                       <p className="mb-2 px-3 text-sm font-medium text-muted-foreground">
                         دسته‌بندی‌ها
                       </p>
-                      <ul className="flex flex-col gap-1">
+                      <ul className="flex flex-col">
                         {categories.map((category) => (
                           <li key={category.id}>
                             <SheetClose asChild>
@@ -123,6 +129,10 @@ function Header() {
                     </p>
                   )} */}
                 </nav>
+                <SheetFooter>
+                  <Separator />
+                  <UserMenu />
+                </SheetFooter>
               </SheetContent>
             </Sheet>
           </div>
@@ -161,9 +171,8 @@ function Header() {
               <Phone className="size-4" />
               <span>077-666666666</span>
             </Link>
-            <Button asChild variant="outline" className="shrink-0">
-              <Link href="/login">ورود | ثبت‌نام</Link>
-            </Button>
+
+            <UserMenu />
             <ShoppingCart />
           </div>
 
