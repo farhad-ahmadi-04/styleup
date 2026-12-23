@@ -24,6 +24,9 @@ const categoryQuery = supabase
   .eq("id", 1)
   .single();
 export type Category = QueryData<typeof categoryQuery>;
+// type of category
+const userQuery = supabase.from("users").select("*").range(0, 0).single();
+export type Users = QueryData<typeof userQuery>;
 
 // get all products
 export type ProductFilters = {
