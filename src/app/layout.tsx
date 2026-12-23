@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { ToastContainer } from "react-toastify";
+import { AuthProvider } from "@/components/auth/authProvider";
 
 export const vazir = localFont({
   src: [
@@ -51,14 +52,16 @@ export default function RootLayout({
     <html
       lang="fa"
       dir="rtl"
-      style={{ scrollBehavior: "smooth" }}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body
         className={`${vazir.variable} ${kaghaz.variable} min-h-lvh flex flex-col antialiased bg-gradient-to-b from-primary/10 via-primary/5 to-transparent`}
       >
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <AuthProvider>{children}</AuthProvider>
+        </main>
         <Footer />
         <ToastContainer position="bottom-right" />
       </body>
