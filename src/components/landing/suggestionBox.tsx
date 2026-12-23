@@ -38,11 +38,12 @@ function SuggestionBox() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1 md:gap-2 lg:gap-5 ">
           {suggestionBoxData.map((item, index) => (
             <Link key={index} href={"/shop"}>
-              <Card className="relative px-6 group overflow-hidden">
+              <Card className="relative px-6 group overflow-hidden ">
                 <Image
                   src={item.imageUrl}
                   fill
                   alt={item.description}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover object-center group-hover:scale-110 transition-all duration-300"
                 />
                 <CardHeader className="relative z-20 h-[400px] flex flex-col justify-end gap-1 rounded-2xl border-4 border-amber-600/30 p-3 sm:p-5 md:p-6 overflow-hidden">
